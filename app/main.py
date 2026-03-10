@@ -1,5 +1,12 @@
 from fastapi import FastAPI
 from app.routers import tasks, user
+from app.database import engine
+from app import models
+
+
+# Create tables in database
+models.Base.metadata.create_all(bind=engine)
+
 
 app = FastAPI()
 
